@@ -95,9 +95,11 @@ export default async function handler(req: Request, res: Response) {
 
     // Dispatch SMTP Emergency Alert Email to all guardian emails, user email, and admin
     const emergencyRecipients: string[] = [];
-    if (process.env.SMTP_USER && process.env.SMTP_USER.includes('@')) {
-      emergencyRecipients.push(process.env.SMTP_USER);
-    }
+    const defaultAdminEmail =
+      process.env.SMTP_USER && process.env.SMTP_USER.includes('@')
+        ? process.env.SMTP_USER.trim()
+        : 'vtricks34@gmail.com';
+    emergencyRecipients.push(defaultAdminEmail);
     if (process.env.EMERGENCY_ALERT_EMAIL && process.env.EMERGENCY_ALERT_EMAIL.includes('@')) {
       emergencyRecipients.push(process.env.EMERGENCY_ALERT_EMAIL);
     }

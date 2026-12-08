@@ -15,7 +15,7 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _emailController = TextEditingController(text: 'ec23019@glbitm.ac.in');
+  final _emailController = TextEditingController(text: 'vtricks34@gmail.com');
   final _passwordController = TextEditingController(text: r'Vishnu@#$123');
   final _otpController = TextEditingController();
 
@@ -410,7 +410,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           alignment: WrapAlignment.center,
                           children: [
                             InkWell(
-                              onTap: () => _prefillCredentials('ec23019@glbitm.ac.in', r'Vishnu@#$123'),
+                              onTap: () => _prefillCredentials('vtricks34@gmail.com', r'Vishnu@#$123'),
                               borderRadius: BorderRadius.circular(20),
 
                               child: Container(

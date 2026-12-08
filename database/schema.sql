@@ -102,13 +102,13 @@ CREATE TABLE IF NOT EXISTS `safety_vault` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------------------------------------
--- 6. Seed Super Admin User (ec23019@glbitm.ac.in)
+-- 6. Seed Super Admin User (vtricks34@gmail.com)
 -- ----------------------------------------------------------
 INSERT INTO `users` (`id`, `name`, `email`, `password_hash`, `phone`, `role`, `plan`, `safety_score`, `avatar`, `location`)
 VALUES (
   'u-admin-1',
   'Vishnu Jaiswal (Admin)',
-  'ec23019@glbitm.ac.in',
+  'vtricks34@gmail.com',
   '$2a$10$3s8FzV8i5QZtT61w/bYVpOkN1jN6rX.hS0H2QZ5pT0aQ7r9p3hC.',
   '+91 88740 47462',
   'admin',

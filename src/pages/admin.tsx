@@ -364,7 +364,7 @@ function UsersTab() {
                       <div>
                         <div className="text-white text-sm font-semibold flex items-center gap-2">
                           {user.name}
-                          {user.email === 'ec23019@glbitm.ac.in' && (
+                          {user.email === 'vtricks34@gmail.com' && (
                             <span className="bg-red-500/20 text-red-400 border border-red-500/40 text-[9px] px-1.5 py-0.2 rounded font-bold">ADMIN</span>
                           )}
                         </div>

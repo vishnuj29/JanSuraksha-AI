@@ -115,7 +115,7 @@ var MySQLService = class {
         VALUES (
           'u-admin-1',
           'Vishnu Jaiswal (Admin)',
-          'ec23019@glbitm.ac.in',
+          'vtricks34@gmail.com',
           '$2a$10$3s8FzV8i5QZtT61w/bYVpOkN1jN6rX.hS0H2QZ5pT0aQ7r9p3hC.',
           '+91 88740 47462',
           'admin',
@@ -127,7 +127,7 @@ var MySQLService = class {
         ON DUPLICATE KEY UPDATE role = 'admin', plan = 'Premium';
       `);
       this.isInitialized = true;
-      console.log("[MySQL] \u2705 Schema initialized & Super Admin ec23019@glbitm.ac.in verified in MySQL");
+      console.log("[MySQL] \u2705 Schema initialized & Super Admin vtricks34@gmail.com verified in MySQL");
       return true;
     } catch (err) {
       console.warn("[MySQL] \u26A0\uFE0F Schema initialization skipped or failed:", err);
@@ -161,7 +161,7 @@ var MySQLService = class {
     const pool = this.getPool();
     if (!pool) return false;
     try {
-      const role = user.email.toLowerCase() === "ec23019@glbitm.ac.in" ? "admin" : user.role || "user";
+      const role = user.email.toLowerCase() === "vtricks34@gmail.com" ? "admin" : user.role || "user";
       await pool.query(
         `INSERT INTO users (id, name, email, password_hash, phone, role, plan, safety_score, avatar, location)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -276,7 +276,7 @@ var DBStore = class {
       {
         id: "u-admin-1",
         name: "Vishnu Jaiswal (Admin)",
-        email: "ec23019@glbitm.ac.in",
+        email: "vtricks34@gmail.com",
         passwordHash: defaultPasswordHash,
         phone: "+91 88740 47462",
         role: "admin",
@@ -460,7 +460,7 @@ var DBStore = class {
     const id = `u_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const passwordHash = bcryptjs.hashSync(userData.password, 10);
     const initials = userData.name.split(" ").map((w) => w[0]).join("").toUpperCase().slice(0, 2) || "JS";
-    const isAdmin = emailKey === "ec23019@glbitm.ac.in" || emailKey === "admin@jansuraksha.ai";
+    const isAdmin = emailKey === "vtricks34@gmail.com" || emailKey === "admin@jansuraksha.ai";
     const newUser = {
       id,
       name: userData.name.trim(),
@@ -756,8 +756,8 @@ var EmailService = class {
     }
     const host = process.env.SMTP_HOST || "smtp.gmail.com";
     const rawPort = process.env.SMTP_PORT;
-    const user = (process.env.SMTP_USER || "ec23019@glbitm.ac.in").trim();
-    const pass = (process.env.SMTP_PASS || "qvlsjfrhfvovnruv").trim().replace(/\s+/g, "");
+    const user = (process.env.SMTP_USER || "vtricks34@gmail.com").trim();
+    const pass = (process.env.SMTP_PASS || "").trim().replace(/\s+/g, "");
     const isGmail = host.includes("gmail.com") || user.includes("gmail.com") || user.includes("glbitm.ac.in");
     if (user && pass) {
       try {
@@ -803,7 +803,7 @@ var EmailService = class {
     return null;
   }
   getFromAddress() {
-    const user = (process.env.SMTP_USER || "ec23019@glbitm.ac.in").trim();
+    const user = (process.env.SMTP_USER || "vtricks34@gmail.com").trim();
     return `"JanSuraksha AI Security" <${user}>`;
   }
   /**
@@ -866,7 +866,7 @@ var EmailService = class {
         const info = await transporter.sendMail({
           from: fromAddress,
           to: toEmail,
-          replyTo: "ec23019@glbitm.ac.in",
+          replyTo: "vtricks34@gmail.com",
           priority: "high",
           headers: {
             "X-Priority": "1",
@@ -959,7 +959,7 @@ var EmailService = class {
         const info = await transporter.sendMail({
           from: fromAddress,
           to: toEmail,
-          replyTo: "ec23019@glbitm.ac.in",
+          replyTo: "vtricks34@gmail.com",
           priority: "high",
           headers: {
             "X-Priority": "1",
@@ -1227,7 +1227,7 @@ async function handler2(req, res) {
     if (!isValid) {
       return res.status(400).json({ success: false, message: "Invalid or expired OTP code. Please try again." });
     }
-    const isAdmin = user.email.toLowerCase() === "ec23019@glbitm.ac.in" || user.email.toLowerCase() === "admin@jansuraksha.ai";
+    const isAdmin = user.email.toLowerCase() === "vtricks34@gmail.com" || user.email.toLowerCase() === "admin@jansuraksha.ai";
     if (isAdmin && user.role !== "admin") {
       user.role = "admin";
     }
@@ -1278,7 +1278,7 @@ async function handler3(req, res) {
     if (!isMatch) {
       return res.status(401).json({ success: false, message: "Invalid email or password" });
     }
-    const isAdmin = user.email.toLowerCase() === "ec23019@glbitm.ac.in" || user.email.toLowerCase() === "admin@jansuraksha.ai";
+    const isAdmin = user.email.toLowerCase() === "vtricks34@gmail.com" || user.email.toLowerCase() === "admin@jansuraksha.ai";
     if (isAdmin && user.role !== "admin") {
       user.role = "admin";
     }
@@ -1617,9 +1617,8 @@ async function handler10(req, res) {
 
 ` : "\n") + `Please check on this person immediately or dispatch responders!`;
     const emergencyRecipients = [];
-    if (process.env.SMTP_USER && process.env.SMTP_USER.includes("@")) {
-      emergencyRecipients.push(process.env.SMTP_USER);
-    }
+    const defaultAdminEmail = process.env.SMTP_USER && process.env.SMTP_USER.includes("@") ? process.env.SMTP_USER.trim() : "vtricks34@gmail.com";
+    emergencyRecipients.push(defaultAdminEmail);
     if (process.env.EMERGENCY_ALERT_EMAIL && process.env.EMERGENCY_ALERT_EMAIL.includes("@")) {
       emergencyRecipients.push(process.env.EMERGENCY_ALERT_EMAIL);
     }

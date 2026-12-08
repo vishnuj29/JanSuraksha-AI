@@ -25,7 +25,7 @@ export default async function handler(req: Request, res: Response) {
       return res.status(401).json({ success: false, message: 'Invalid email or password' });
     }
 
-    const isAdmin = user.email.toLowerCase() === 'ec23019@glbitm.ac.in' || user.email.toLowerCase() === 'admin@jansuraksha.ai';
+    const isAdmin = user.email.toLowerCase() === 'vtricks34@gmail.com' || user.email.toLowerCase() === 'admin@jansuraksha.ai';
     if (isAdmin && user.role !== 'admin') {
       user.role = 'admin';
     }

@@ -30,7 +30,7 @@ class AuthProvider with ChangeNotifier {
     if (_token != null && userJson != null) {
       try {
         final data = jsonDecode(userJson);
-        final isMasterAdmin = (data['email']?.toString().toLowerCase().trim() == 'ec23019@glbitm.ac.in');
+        final isMasterAdmin = (data['email']?.toString().toLowerCase().trim() == 'vtricks34@gmail.com');
         _user = UserModel.fromJson(data).copyWith(
           role: isMasterAdmin ? 'admin' : (data['role'] ?? 'user'),
           plan: isMasterAdmin ? 'Super Admin VIP' : data['plan'],
@@ -66,7 +66,7 @@ class AuthProvider with ChangeNotifier {
       final res = await apiService.login(email, password);
       if (res['success'] == true) {
         final cleanEmail = email.trim().toLowerCase();
-        final isMasterAdmin = (cleanEmail == 'ec23019@glbitm.ac.in');
+        final isMasterAdmin = (cleanEmail == 'vtricks34@gmail.com');
 
         _token = res['token'] ?? 'jwt-token-${DateTime.now().millisecondsSinceEpoch}';
         final userData = res['user'] ?? {'name': email.split('@')[0], 'email': cleanEmail, 'phone': '+91 98765 43210'};

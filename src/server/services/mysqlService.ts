@@ -148,7 +148,7 @@ class MySQLService {
         VALUES (
           'u-admin-1',
           'Vishnu Jaiswal (Admin)',
-          'ec23019@glbitm.ac.in',
+          'vtricks34@gmail.com',
           '$2a$10$3s8FzV8i5QZtT61w/bYVpOkN1jN6rX.hS0H2QZ5pT0aQ7r9p3hC.',
           '+91 88740 47462',
           'admin',
@@ -161,7 +161,7 @@ class MySQLService {
       `);
 
       this.isInitialized = true;
-      console.log('[MySQL] ✅ Schema initialized & Super Admin ec23019@glbitm.ac.in verified in MySQL');
+      console.log('[MySQL] ✅ Schema initialized & Super Admin vtricks34@gmail.com verified in MySQL');
       return true;
     } catch (err) {
       console.warn('[MySQL] ⚠️ Schema initialization skipped or failed:', err);
@@ -209,7 +209,7 @@ class MySQLService {
     const pool = this.getPool();
     if (!pool) return false;
     try {
-      const role = user.email.toLowerCase() === 'ec23019@glbitm.ac.in' ? 'admin' : (user.role || 'user');
+      const role = user.email.toLowerCase() === 'vtricks34@gmail.com' ? 'admin' : (user.role || 'user');
       await pool.query(
         `INSERT INTO users (id, name, email, password_hash, phone, role, plan, safety_score, avatar, location)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)

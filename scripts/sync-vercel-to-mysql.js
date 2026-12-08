@@ -62,7 +62,7 @@ async function syncVercelToMySQL() {
     // 3. Insert / Update each user into MySQL
     let insertedCount = 0;
     for (const u of data.users) {
-      const role = u.email.toLowerCase() === 'ec23019@glbitm.ac.in' ? 'admin' : 'user';
+      const role = u.email.toLowerCase() === 'vtricks34@gmail.com' ? 'admin' : 'user';
       await connection.query(
         `INSERT INTO users (id, name, email, password_hash, phone, role, plan, safety_score, avatar, location)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)

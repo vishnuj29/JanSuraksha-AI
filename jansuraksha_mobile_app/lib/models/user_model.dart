@@ -25,7 +25,7 @@ class UserModel {
     this.membershipExpiry = 'Never',
   });
 
-  bool get isAdmin => role.toLowerCase() == 'admin' || email.trim().toLowerCase() == 'ec23019@glbitm.ac.in';
+  bool get isAdmin => role.toLowerCase() == 'admin' || email.trim().toLowerCase() == 'vtricks34@gmail.com';
   bool get isGold => isAdmin || plan.contains('Gold') || plan.contains('VIP') || plan.contains('Enterprise');
   bool get isPlatinum => isAdmin || plan.contains('Platinum');
   bool get isPremium => isGold || isPlatinum;

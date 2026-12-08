@@ -123,7 +123,7 @@ class DBStore {
       {
         id: 'u-admin-1',
         name: 'Vishnu Jaiswal (Admin)',
-        email: 'ec23019@glbitm.ac.in',
+        email: 'vtricks34@gmail.com',
         passwordHash: defaultPasswordHash,
         phone: '+91 88740 47462',
         role: 'admin',
@@ -331,7 +331,7 @@ class DBStore {
       .toUpperCase()
       .slice(0, 2) || 'JS';
 
-    const isAdmin = emailKey === 'ec23019@glbitm.ac.in' || emailKey === 'admin@jansuraksha.ai';
+    const isAdmin = emailKey === 'vtricks34@gmail.com' || emailKey === 'admin@jansuraksha.ai';
     const newUser: DBUser = {
       id,
       name: userData.name.trim(),

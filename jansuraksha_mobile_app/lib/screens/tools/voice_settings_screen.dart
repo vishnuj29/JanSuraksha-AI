@@ -57,7 +57,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> with SingleTi
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('🚨 Emergency Trigger "$word" active! Evidence captured & Admin (ec23019@glbitm.ac.in) + Guardians emailed.'),
+        content: Text('🚨 Emergency Trigger "$word" active! Evidence captured & Admin (vtricks34@gmail.com) + Guardians emailed.'),
         backgroundColor: AppTheme.primaryRed,
         duration: const Duration(seconds: 4),
       ),

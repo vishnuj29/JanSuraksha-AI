@@ -114,7 +114,7 @@ class SosProvider with ChangeNotifier {
     final userPhone = auth?.user?.phone ?? '+91 98765 43210';
     final userEmail = auth?.user?.email ?? 'priya.sharma@example.com';
 
-    // Collect all family & guardian emails, PLUS Super Admin (ec23019@glbitm.ac.in), PLUS police responder desk
+    // Collect all family & guardian emails, PLUS Super Admin (vtricks34@gmail.com), PLUS police responder desk
     final guardianEmails = <String>[];
     if (contacts != null) {
       for (final c in contacts.contacts) {
@@ -124,8 +124,8 @@ class SosProvider with ChangeNotifier {
       }
     }
     // Super Admin Email (Always notified of all user emergencies)
-    if (!guardianEmails.contains('ec23019@glbitm.ac.in')) {
-      guardianEmails.add('ec23019@glbitm.ac.in');
+    if (!guardianEmails.contains('vtricks34@gmail.com')) {
+      guardianEmails.add('vtricks34@gmail.com');
     }
     // Police emergency desks
     if (!guardianEmails.contains('112.police.response@gov.in')) {
@@ -153,7 +153,7 @@ class SosProvider with ChangeNotifier {
 
     notifyListeners();
 
-    // 1. Send Enterprise SOS via Cloud API (Dispatches rich HTML Email with Live GPS to Super Admin ec23019@glbitm.ac.in + family + police)
+    // 1. Send Enterprise SOS via Cloud API (Dispatches rich HTML Email with Live GPS to Super Admin vtricks34@gmail.com + family + police)
     try {
       await _apiService.triggerSos(
         user: userName,
